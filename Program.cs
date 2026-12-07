@@ -1,15 +1,17 @@
-﻿string again = "a";
+﻿using System.Text.Json;
+
+string again = "a";
 
 while (again.ToLower() == "a")
 {
     Console.Clear();
-    colorText("Kalkulačka pro náklady vozidla", ConsoleColor.Cyan);
-        colorText("""
+    UI.colorText("Kalkulačka pro náklady vozidla", ConsoleColor.Cyan);
+        UI.colorText("""
         Vyberte si možnost:
             1. Náklady na palivo
             2. Zobrazit statistiky
             3. Vypsat historii
-            4. Uložené údaje auta
+            4. Zapsat údaje auta
             5. Upravit údaje auta
             6. Ukončit program
         """, ConsoleColor.DarkCyan);
@@ -20,45 +22,84 @@ while (again.ToLower() == "a")
     switch (volba)
     {
         case "1":
-            colorText("Zvolili jste možnost 1: Náklady na palivo", ConsoleColor.Blue);
-
-            Console.WriteLine("Chcete pokračovat? (a/n): ");
-            again = Console.ReadLine();
+            UI.colorText("Zvolili jste možnost 1: Náklady na palivo", ConsoleColor.Blue);
+            Fuel fuelCalculator = new Fuel();
+            fuelCalculator.CalculateFuel();
+            Console.WriteLine("Zpět do hlavního menu? (a/n): ");
+            if (Console.ReadLine().ToLower() == "a")
+            {
+                again = "a";
+            }
+            else
+            {
+                again = "n";
+                UI.colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
+            }
+            
             break;
         case "2":
-            colorText("Zvolili jste možnost 2: Zobrazit statistiky", ConsoleColor.Blue);
+            UI.colorText("Zvolili jste možnost 2: Zobrazit statistiky", ConsoleColor.Blue);
 
-            Console.WriteLine("Chcete pokračovat? (a/n): ");
-            again = Console.ReadLine();
+            Console.WriteLine("Zpět do hlavního menu? (a/n): ");
+            if (Console.ReadLine().ToLower() == "a")
+            {
+                again = "a";
+            }
+            else
+            {
+                again = "n";
+                UI.colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
+            }
             break;
         case "3":
-            colorText("Zvolili jste možnost 3: Vypsat historii", ConsoleColor.Blue);
+            UI.colorText("Zvolili jste možnost 3: Vypsat historii", ConsoleColor.Blue);
 
-            Console.WriteLine("Chcete pokračovat? (a/n): ");
-            again = Console.ReadLine();
+            Console.WriteLine("Zpět do hlavního menu? (a/n): ");
+            if (Console.ReadLine().ToLower() == "a")
+            {
+                again = "a";
+            }
+            else
+            {
+                again = "n";
+                UI.colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
+            }   
             break;
         case "4":
-            colorText("Zvolili jste možnost 4: Uložené údaje auta", ConsoleColor.Blue);
-
-            Console.WriteLine("Chcete pokračovat? (a/n): ");
-            again = Console.ReadLine();
+            UI.colorText("Zvolili jste možnost 4: Zapsat údaje auta", ConsoleColor.Blue);
+            Car car = new Car();
+            car.DisplayCarInfo();
+            Console.WriteLine("Zpět do hlavního menu? (a/n): ");
+            if (Console.ReadLine().ToLower() == "a")
+            {
+                again = "a";
+            }
+            else
+            {
+                again = "n";
+                UI.colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
+            }
             break;
         case "5":
-            colorText("Zvolili jste možnost 5: Upravit údaje auta", ConsoleColor.Blue);
+            UI.colorText("Zvolili jste možnost 5: Upravit údaje auta", ConsoleColor.Blue);
 
-            Console.WriteLine("Chcete pokračovat? (a/n): ");
-            again = Console.ReadLine();
+            Console.WriteLine("Zpět do hlavního menu? (a/n): ");
+            if (Console.ReadLine().ToLower() == "a")
+            {
+                again = "a";
+            }
+            else
+            {
+                again = "n";
+                UI.colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
+            }
             break;
         case "6":
-            colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
+            UI.colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
             again = "n";
             break;
-        case "a":
-            colorText("Zvolili jste možnost a: Zpět do hlavního menu", ConsoleColor.Blue);
-            again = Console.ReadLine();
-            break;
         default:
-            colorText("Neplatná volba. Zkuste to znovu.", ConsoleColor.DarkRed);
+            UI.colorText("Neplatná volba. Zkuste to znovu.", ConsoleColor.DarkRed);
             break;
     }
 }
@@ -66,9 +107,30 @@ while (again.ToLower() == "a")
 
 Console.ReadKey();
 
-static void colorText(string text, ConsoleColor color)
+
+public static class UI
+{
+    public static void colorText(string text, ConsoleColor color)
 {
     Console.ForegroundColor = color;
     Console.WriteLine(text);
     Console.ResetColor();
 }
+
+public static double ReadDouble(string alert)
+{
+    double number;
+    while (true)
+    {
+        Console.Write(alert);
+        if (double.TryParse(Console.ReadLine(), out number) && number > 0)
+        {
+            return number;
+        }
+
+        colorText("Zadej platné kladné číslo.", ConsoleColor.DarkRed);
+    }
+}
+
+}
+

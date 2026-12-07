@@ -1,18 +1,30 @@
 public class Fuel
 {
     public void CalculateFuel()
+{
+    double distance;
+    Console.Write("Zadejte počet ujetých kilometrů: ");
+    while (!double.TryParse(Console.ReadLine(), out distance) || distance <= 0)
     {
-        Console.WriteLine("Zadejte počet ujetých kilometrů: ");
-        double distance = Convert.ToDouble(Console.ReadLine());
+        Console.Write("To není platné číslo. Zadejte kilometry znovu: ");
+    }
 
-    Console.WriteLine("Zadejte spotřebu paliva (l/100 km): ");
-    double fuelConsumption = Convert.ToDouble(Console.ReadLine());
+    double fuelConsumption;
+    Console.Write("Zadejte spotřebu paliva (l/100 km): ");
+    while (!double.TryParse(Console.ReadLine(), out fuelConsumption) || fuelConsumption <= 0)
+    {
+        Console.Write("To není platné číslo. Zadejte spotřebu znovu: ");
+    }
 
-    Console.WriteLine("Zadejte cenu paliva za litr: ");
-    double fuelPrice = Convert.ToDouble(Console.ReadLine());
+    double fuelPrice;
+    Console.Write("Zadejte cenu paliva za litr: ");
+    while (!double.TryParse(Console.ReadLine(), out fuelPrice) || fuelPrice <= 0)
+    {
+        Console.Write("To není platné číslo. Zadejte cenu znovu: ");
+    }
 
     double totalFuelCost = (distance / 100) * fuelConsumption * fuelPrice;
 
-    Console.WriteLine($"Celkové náklady na palivo: {totalFuelCost:C}");
-    }
+    Console.WriteLine($"Celkové náklady na palivo: {totalFuelCost:F2} Kč");
+}
 }
