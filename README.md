@@ -1,0 +1,1 @@
+# github-fp-projekt-2026-sk1
