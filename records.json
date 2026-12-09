@@ -1,0 +1,29 @@
+[
+  {
+    "Brand": "Volkswagen",
+    "Model": "Beetle",
+    "Year": 2008,
+    "Power": 75,
+    "Horsepower": 100,
+    "FuelType": "benzin",
+    "Mileage": 150000
+  },
+  {
+    "Brand": "BMW",
+    "Model": "F31",
+    "Year": 2014,
+    "Power": 105,
+    "Horsepower": 140,
+    "FuelType": "Nafta",
+    "Mileage": 22
+  },
+  {
+    "Brand": "Mercedes-benz",
+    "Model": "CLS",
+    "Year": 2012,
+    "Power": 444,
+    "Horsepower": 595,
+    "FuelType": "benzin",
+    "Mileage": 10000
+  }
+]

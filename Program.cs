@@ -1,5 +1,5 @@
 ﻿using System.Text.Json;
-
+Record.Load(); // Načtení záznamů při spuštění programu
 string again = "a";
 
 while (again.ToLower() == "a")
@@ -9,11 +9,12 @@ while (again.ToLower() == "a")
             UI.colorText("""
                 Vyberte si možnost:
                     1. Náklady na palivo
-                    2. Zobrazit statistiky
-                    3. Vypsat historii
-                    4. Zapsat údaje auta
-                    5. Upravit údaje auta
-                    6. Ukončit program
+                    2. Informace o vozidle
+                    3. Statistiky
+                    4. Historie
+                    5. Zapsat údaje auta
+                    6. Upravit údaje auta
+                    7. Ukončit program
             """, ConsoleColor.DarkCyan);
         Console.Write("Zadejte číslo volby: ");
     string option = Console.ReadLine();
@@ -30,6 +31,25 @@ while (again.ToLower() == "a")
 
         case "2": /*INFORMACE O VOZIDLE*/
             UI.colorText("Zvolili jste možnost 2: Zobrazit informace o vozidle", ConsoleColor.Blue);
+            if (Record.Records.Count == 0)
+            {
+                UI.colorText("Žádné záznamy o vozidlech nebyly nalezeny.", ConsoleColor.Red);
+            }
+            else
+            {
+                UI.colorText("Záznamy o vozidlech:", ConsoleColor.Yellow);
+                foreach (var record in Record.Records)
+                {
+                    UI.colorText($"""
+                        Značka: {record.Brand} {record.Model}
+                        Rok výroby: {record.Year} 
+                        Výkon: {record.Power} kW / {record.Horsepower} HP
+                        Druh paliva: {record.FuelType}
+                        Počet najetých kilometrů: {record.Mileage} km
+                    """, ConsoleColor.Cyan);
+                    Console.WriteLine();
+                }
+            }
             again = UI.restart(again);
             break;
 
@@ -52,6 +72,7 @@ while (again.ToLower() == "a")
 
         case "6": /*UPRAVIT ÚDAJE AUTA*/
             UI.colorText("Zvolili jste možnost 6: Upravit údaje auta", ConsoleColor.Blue);
+            Record.Edit();
             again = UI.restart(again);
             break;
 
@@ -62,6 +83,7 @@ while (again.ToLower() == "a")
 
         default:
             UI.colorText("Neplatná volba. Zkuste to znovu.", ConsoleColor.DarkRed);
+            Console.ReadKey();
             break;
     }
 }
@@ -92,6 +114,21 @@ public static class UI /*Třída pro správu uživatelského rozhraní*/
             }
 
             colorText("Zadej platné kladné číslo.", ConsoleColor.DarkRed);
+        }
+    }
+
+    public static int ReadInt(string alert, int min, int max)
+    {
+        int number;
+        while (true)
+        {
+            Console.Write(alert);
+            if (int.TryParse(Console.ReadLine(), out number) && number >= min && number <= max)
+            {
+                return number;
+            }
+
+            colorText($"Zadej číslo od {min} až {max}.", ConsoleColor.DarkRed);
         }
     }
 
