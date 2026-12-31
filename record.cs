@@ -56,9 +56,9 @@ public static void Edit()
         7. Smazat celé auto
         """, ConsoleColor.Cyan);
 
-    string akce = Console.ReadLine();
+    string select = Console.ReadLine();
 
-    switch (akce)
+    switch (select)
     {
         case "1":
             Console.Write("Nová značka: ");
@@ -94,20 +94,26 @@ public static void Edit()
         auto.Mileage = newMileage;
         break;
         case "7":
-        if (UI.ReadYesNo($"Opravdu smazat {auto.Brand} {auto.Model}? (a/n): "))
-        {
-            Records.RemoveAt(index);
-            Save();
-            UI.colorText("Auto bylo smazáno.", ConsoleColor.Red);
-        }
-        else
-        {
-            UI.colorText("Mazání zrušeno.", ConsoleColor.Green);
-        }
-        return;
-        }
+            if (UI.ReadYesNo($"Opravdu smazat {auto.Brand} {auto.Model}? (a/n): "))
+            {
+                Records.RemoveAt(index);
+                Save();
+                UI.colorText("Auto bylo smazáno.", ConsoleColor.Red);
+            }
+            else
+            {
+                UI.colorText("Mazání zrušeno.", ConsoleColor.Green);
+            }
+            return;
 
+        default:
+            UI.colorText("Neplatná volba.", ConsoleColor.Red);
+            return;
+        }
+        
         Save();
         UI.colorText("Změna uložena.", ConsoleColor.Green);
+    
+        return;
     }
 }

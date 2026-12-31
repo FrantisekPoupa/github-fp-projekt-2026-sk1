@@ -7,19 +7,19 @@ public class Car
         // Získání značky auta
             UI.colorText("Zadejte značku auta: ", ConsoleColor.Yellow);
             string brand = Console.ReadLine();
-            if (brand.ToLower() == "")
-        {
-            UI.colorText("Značka auta nemůže být prázdná. Zadejte značku znovu: ", ConsoleColor.Red);
-            brand = Console.ReadLine();
-        }
+            while (string.IsNullOrWhiteSpace(brand))
+            {
+                UI.colorText("Značka auta nemůže být prázdná. Zadejte značku znovu: ", ConsoleColor.Red);
+                brand = Console.ReadLine();
+            }
         // Získání modelu auta
             UI.colorText("Zadejte model auta: ", ConsoleColor.Yellow);
             string model = Console.ReadLine();
-            if (model.ToLower() == "")
-        {
-            UI.colorText("Model auta nemůže být prázdný. Zadejte model znovu: ", ConsoleColor.Red);
-            model = Console.ReadLine();
-        }
+            while (string.IsNullOrWhiteSpace(model))
+            {
+                UI.colorText("Model auta nemůže být prázdný. Zadejte model znovu: ", ConsoleColor.Red);
+                model = Console.ReadLine();
+            }
         // Získání roku výroby auta
             UI.colorText("Zadejte rok výroby auta: ", ConsoleColor.Yellow);
             int year;
@@ -40,33 +40,39 @@ public class Car
 
         // Získání druhu paliva a dalších informací o pohonu
 
-            UI.colorText("Zadejte druh paliva (např. benzín, nafta, elektro): ", ConsoleColor.Yellow);
-            fuelType = Console.ReadLine();
-            if (fuelType.ToLower() == "benzin")
+            while (true)
+            {
+                UI.colorText("Zadejte druh paliva (benzín, nafta, elektro): ", ConsoleColor.Yellow);
+                string input = Console.ReadLine()?.Trim().ToLower();
+
+                if (input == "benzin" || input == "benzín")
                 {
-                    UI.colorText("Má vozidlo pohon na lpg nebo cng? Pokud ne, stiskněte Enter.", ConsoleColor.DarkGreen);
-                    string hasLpgCng = Console.ReadLine();
-                    if (hasLpgCng.ToLower() == "lpg")
-                    {
+                    UI.colorText("Má vozidlo pohon na LPG nebo CNG? Pokud ne, stiskněte Enter.", ConsoleColor.DarkGreen);
+                    string hasLpgCng = Console.ReadLine()?.Trim().ToLower();
+                    if (hasLpgCng == "lpg")
                         fuelType = "Benzín (LPG)";
-                    }
-                    else if (hasLpgCng.ToLower() == "cng")
-                    {
+                    else if (hasLpgCng == "cng")
                         fuelType = "Benzín (CNG)";
-                    }
-                } 
-            else if (fuelType.ToLower() == "elektro")
-            {
-                fuelType = UI.ReadYesNo("Je vozidlo hybridní? (a/n): ")
-                ? "Elektro (hybridní)"
-                : "Elektro (plně elektrické)";
-            } else if (fuelType.ToLower() == "nafta")
-            {
-                fuelType = "Nafta";
-            } 
-            else
-            {
-                UI.colorText("Neplatná volba. Zvolte 'benzin', 'nafta' nebo 'elektro'.", ConsoleColor.Red);
+                    else
+                        fuelType = "Benzín";
+                    break;
+                }
+                else if (input == "elektro")
+                {
+                    fuelType = UI.ReadYesNo("Je vozidlo hybridní? (a/n): ")
+                        ? "Elektro (hybridní)"
+                        : "Elektro (plně elektrické)";
+                    break;
+                }
+                else if (input == "nafta")
+                {
+                    fuelType = "Nafta";
+                    break;
+                }
+                else
+                {
+                    UI.colorText("Neplatná volba. Zvolte 'benzín', 'nafta' nebo 'elektro'.", ConsoleColor.Red);
+                }
             }
 
         // Získání počtu najetých kilometrů

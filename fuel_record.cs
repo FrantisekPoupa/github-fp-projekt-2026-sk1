@@ -15,6 +15,7 @@ public class FuelRecord
     {
         if (!File.Exists(cesta)) return;
         string json = File.ReadAllText(cesta);
+        if (string.IsNullOrWhiteSpace(json)) return; // Ochrana proti prázdnému souboru
         History = JsonSerializer.Deserialize<List<FuelRecord>>(json) ?? new List<FuelRecord>();
     }
 
