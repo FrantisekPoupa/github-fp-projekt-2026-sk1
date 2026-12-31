@@ -3,6 +3,10 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+## Ignore personal records
+records.json
+fuel_history.json
+
 # dotenv files
 .env
 
