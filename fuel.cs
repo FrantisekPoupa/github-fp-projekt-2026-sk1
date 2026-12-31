@@ -19,7 +19,7 @@ public class Fuel
                 carName = $"{vybrane.Brand} {vybrane.Model}";
             }
         }
-
+        DateTime tripDate = UI.ReadDate("Datum jízdy (dd.MM.rrrr, Enter = dnes): ");
         double distance = UI.ReadDouble("Zadejte počet ujetých kilometrů: ");
         double fuelConsumption = UI.ReadDouble("Zadejte spotřebu paliva (l/100 km): ");
         double fuelPrice = UI.ReadDouble("Zadejte cenu paliva za litr: ");
@@ -31,7 +31,7 @@ public class Fuel
         FuelRecord.History.Add(new FuelRecord
         {
             CarName = carName,
-            Date = DateTime.Now,
+            Date = tripDate,
             Distance = distance,
             Consumption = fuelConsumption,
             TotalCost = totalFuelCost

@@ -103,9 +103,9 @@ while (again.ToLower() == "a")
                     UI.colorText($"=== {group.Key} ===", ConsoleColor.Yellow);
 
                     int count = 1;
-                    foreach (var entry in group)
+                    foreach (var entry in group.OrderBy(e => e.Date))
                     {
-                        UI.colorText($"  #{count++} | {entry.Date:dd.MM.yyyy HH:mm}", ConsoleColor.Cyan);
+                        UI.colorText($"  #{count++} | {entry.Date:dd.MM.yyyy}", ConsoleColor.Cyan);
                         Console.WriteLine($"       Trasa: {entry.Distance} km | Spotřeba: {entry.Consumption} l/100 km | Cena: {entry.TotalCost:F2} Kč");
                     }
                     Console.WriteLine();
@@ -198,6 +198,24 @@ public static class UI /*Třída pro správu uživatelského rozhraní*/
         }
 
         return again;       
+    }
+
+    public static DateTime ReadDate(string alert)
+    //Metoda pro čtení data z konzole a ošetření vstupu datumu
+    {
+        while (true)
+        {
+            Console.Write(alert);
+            string input = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(input))
+                return DateTime.Now;
+
+            if (DateTime.TryParse(input, out DateTime date) && date <= DateTime.Now)
+                return date;
+
+            colorText("Zadej platné datum (např. 24.12.2026) a ne z budoucnosti.", ConsoleColor.DarkRed);
+        }
     }
 
 }
