@@ -36,7 +36,7 @@ public class Car
                 {
             UI.colorText("To není platné číslo. Zadejte výkon znovu: ", ConsoleColor.Red);
                 }
-            int horsepower = (int)(power * 1.3596212); // Převod výkonu z kW na HP
+            int horsepower = (int)(power * 1.35962); // Převod výkonu z kW na HP
 
         // Získání druhu paliva a dalších informací o pohonu
 

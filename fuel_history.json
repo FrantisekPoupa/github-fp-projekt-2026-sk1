@@ -1,0 +1,23 @@
+[
+  {
+    "CarName": "BMW 318D",
+    "Date": "2026-12-31T12:18:26.1993884+01:00",
+    "Distance": 50,
+    "Consumption": 4,
+    "TotalCost": 79.6
+  },
+  {
+    "CarName": "Skoda fabia",
+    "Date": "2026-12-31T12:19:03.4651332+01:00",
+    "Distance": 80,
+    "Consumption": 4,
+    "TotalCost": 114.88
+  },
+  {
+    "CarName": "BMW 318D",
+    "Date": "2026-12-31T12:19:20.1875493+01:00",
+    "Distance": 1282,
+    "Consumption": 5,
+    "TotalCost": 2621.6899999999996
+  }
+]

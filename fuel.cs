@@ -1,30 +1,42 @@
 public class Fuel
 {
     public void CalculateFuel()
-{
-    double distance;
-    Console.Write("Zadejte počet ujetých kilometrů: ");
-    while (!double.TryParse(Console.ReadLine(), out distance) || distance <= 0)
     {
-        UI.colorText("To není platné číslo. Zadejte kilometry znovu: ", ConsoleColor.Red);
+        string carName = "Bez auta";
+
+        if (Record.Records.Count > 0)
+        {
+            UI.colorText("Vyberte auto pro tento výpočet:", ConsoleColor.Yellow);
+            for (int i = 0; i < Record.Records.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {Record.Records[i].Brand} {Record.Records[i].Model} ({Record.Records[i].Year})");
+            }
+
+            int volba = UI.ReadInt("Číslo auta (0 = bez auta): ", 0, Record.Records.Count);
+            if (volba > 0)
+            {
+                var vybrane = Record.Records[volba - 1];
+                carName = $"{vybrane.Brand} {vybrane.Model}";
+            }
+        }
+
+        double distance = UI.ReadDouble("Zadejte počet ujetých kilometrů: ");
+        double fuelConsumption = UI.ReadDouble("Zadejte spotřebu paliva (l/100 km): ");
+        double fuelPrice = UI.ReadDouble("Zadejte cenu paliva za litr: ");
+
+        double totalFuelCost = (distance / 100) * fuelConsumption * fuelPrice;
+
+        UI.colorText($"Celkové náklady na palivo ({carName}): {totalFuelCost:F2} Kč", ConsoleColor.Green);
+
+        FuelRecord.History.Add(new FuelRecord
+        {
+            CarName = carName,
+            Date = DateTime.Now,
+            Distance = distance,
+            Consumption = fuelConsumption,
+            TotalCost = totalFuelCost
+        });
+        FuelRecord.Save();
+        UI.colorText("Výpočet byl uložen do historie.", ConsoleColor.DarkGreen);
     }
-
-    double fuelConsumption;
-    Console.Write("Zadejte spotřebu paliva (l/100 km): ");
-    while (!double.TryParse(Console.ReadLine(), out fuelConsumption) || fuelConsumption <= 0)
-    {
-        UI.colorText("To není platné číslo. Zadejte spotřebu znovu: ", ConsoleColor.Red);
-    }
-
-    double fuelPrice;
-    Console.Write("Zadejte cenu paliva za litr: ");
-    while (!double.TryParse(Console.ReadLine(), out fuelPrice) || fuelPrice <= 0)
-    {
-        UI.colorText("To není platné číslo. Zadejte cenu znovu: ", ConsoleColor.Red);
-    }
-
-    double totalFuelCost = (distance / 100) * fuelConsumption * fuelPrice;
-
-    Console.WriteLine($"Celkové náklady na palivo: {totalFuelCost:F2} Kč");
-}
 }

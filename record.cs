@@ -5,7 +5,7 @@ public class Record
     public string Model { get; set; }
     public int Year { get; set; }
     public double Power { get; set; }
-    public int Horsepower => (int)(Power * 1.34102); // Převod výkonu z kW na HP
+    public int Horsepower => (int)(Power * 1.35962); // Převod výkonu z kW na HP
     public string FuelType { get; set; }
     public double Mileage { get; set; }
 
@@ -13,11 +13,12 @@ public class Record
     private static string filePath = "records.json";
 
     public static void Load()
-    {
-        if (!File.Exists(filePath)) return;
-        string json = File.ReadAllText(filePath);
-        Records = JsonSerializer.Deserialize<List<Record>>(json) ?? new List<Record>();
-    }
+{
+    if (!File.Exists(filePath)) return;
+    string json = File.ReadAllText(filePath);
+    if (string.IsNullOrWhiteSpace(json)) return; // Ochrana proti prázdnému souboru
+    Records = JsonSerializer.Deserialize<List<Record>>(json) ?? new List<Record>();
+}
 
     public static void Save()
 {
@@ -29,7 +30,7 @@ public static void Edit()
 {
     if (Records.Count == 0)
     {
-        UI.colorText("Zatím tu nemáš žádná auta k úpravě.", ConsoleColor.Yellow);
+        UI.colorText("Zatím tu nemáte žádné auta k úpravě.", ConsoleColor.Yellow);
         return;
     }
 

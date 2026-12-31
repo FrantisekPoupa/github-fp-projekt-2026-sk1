@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 Record.Load(); // Načtení záznamů při spuštění programu
+FuelRecord.Load();
 string again = "a";
 
 while (again.ToLower() == "a")
@@ -55,11 +56,61 @@ while (again.ToLower() == "a")
 
         case "3": /*STATISTIKY*/
             UI.colorText("Zvolili jste možnost 3: Zobrazit statistiky", ConsoleColor.Blue);
+            if (FuelRecord.History.Count == 0)
+            {
+                UI.colorText("Zatím nemáte žádná data pro statistiky.", ConsoleColor.Yellow);
+            }
+            else
+            {
+                var groups = FuelRecord.History.GroupBy(entry => entry.CarName);
+
+                foreach (var group in groups)
+                {
+                    double carDistance = group.Sum(e => e.Distance);
+                    double carFuel = group.Sum(e => (e.Distance / 100) * e.Consumption);
+                    double carCost = group.Sum(e => e.TotalCost);
+
+                    UI.colorText($"=== {group.Key} ===", ConsoleColor.Yellow);
+                    Console.WriteLine($"  Ujeto: {carDistance} km");
+                    Console.WriteLine($"  Spotřebováno paliva: {carFuel:F2} l");
+                    Console.WriteLine($"  Utraceno: {carCost:F2} Kč\n");
+                }
+
+                double totalDistance = FuelRecord.History.Sum(e => e.Distance);
+                double totalFuel = FuelRecord.History.Sum(e => (e.Distance / 100) * e.Consumption);
+                double totalCost = FuelRecord.History.Sum(e => e.TotalCost);
+
+                UI.colorText("=== CELKEM ZA VŠECHNA AUTA ===", ConsoleColor.Green);
+                Console.WriteLine($"  Celkem ujeto: {totalDistance} km");
+                Console.WriteLine($"  Celkem paliva: {totalFuel:F2} l");
+                Console.WriteLine($"  Celkem utraceno: {totalCost:F2} Kč\n");
+            }
             again = UI.restart(again);
             break;
 
         case "4": /*HISTORIE*/
             UI.colorText("Zvolili jste možnost 4: Vypsat historii", ConsoleColor.Blue);
+            if (FuelRecord.History.Count == 0)
+            {
+                UI.colorText("Zatím tu nemáte žádné výpočty paliva.", ConsoleColor.Yellow);
+            }
+            else
+            {
+                var groups = FuelRecord.History.GroupBy(entry => entry.CarName);
+
+                foreach (var group in groups)
+                {
+                    UI.colorText($"=== {group.Key} ===", ConsoleColor.Yellow);
+
+                    int count = 1;
+                    foreach (var entry in group)
+                    {
+                        UI.colorText($"  #{count++} | {entry.Date:dd.MM.yyyy HH:mm}", ConsoleColor.Cyan);
+                        Console.WriteLine($"       Trasa: {entry.Distance} km | Spotřeba: {entry.Consumption} l/100 km | Cena: {entry.TotalCost:F2} Kč");
+                    }
+                    Console.WriteLine();
+                }
+            }
             again = UI.restart(again);
             break;
 

@@ -1,29 +1,20 @@
 [
   {
-    "Brand": "Volkswagen",
-    "Model": "Beetle",
-    "Year": 2008,
-    "Power": 75,
-    "Horsepower": 100,
-    "FuelType": "benzin",
-    "Mileage": 150000
-  },
-  {
     "Brand": "BMW",
-    "Model": "F31",
+    "Model": "318D",
     "Year": 2014,
     "Power": 105,
-    "Horsepower": 140,
+    "Horsepower": 142,
     "FuelType": "Nafta",
-    "Mileage": 22
+    "Mileage": 310000
   },
   {
-    "Brand": "Mercedes-benz",
-    "Model": "CLS",
-    "Year": 2012,
-    "Power": 444,
-    "Horsepower": 595,
+    "Brand": "Skoda",
+    "Model": "fabia",
+    "Year": 2020,
+    "Power": 55,
+    "Horsepower": 74,
     "FuelType": "benzin",
-    "Mileage": 10000
+    "Mileage": 123123
   }
 ]
