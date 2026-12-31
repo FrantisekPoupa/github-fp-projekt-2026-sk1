@@ -80,35 +80,34 @@ public static void Edit()
             break;
         case "6":
             Console.Write($"Současný nájezd: {auto.Mileage} km. ");
-            double novyNajezd = UI.ReadDouble("Nový nájezd (km): ");
-            if (novyNajezd < auto.Mileage)
+            double newMileage = UI.ReadDouble("Nový nájezd (km): ");
+            if (newMileage < auto.Mileage)
             {
-                double stoceno = auto.Mileage - novyNajezd;
+                double stoceno = auto.Mileage - newMileage;
                 UI.colorText($"Stočeno o {stoceno} km!", ConsoleColor.Red);
-                Console.Write("Opravdu to chcete uložit? (a/n): ");
-                if (Console.ReadLine()?.Trim().ToLower() != "a")
+                if (!UI.ReadYesNo("Opravdu to chcete uložit? (a/n): "))
                 {
                     UI.colorText("Změna zrušena.", ConsoleColor.Green);
                     return;
                 }
-    }
-    auto.Mileage = novyNajezd;
-    break;
-        case "7":
-            Console.Write($"Opravdu smazat {auto.Brand} {auto.Model}? (ano/ne): ");
-            if (Console.ReadLine().ToLower() == "ano")
-            {
-                Records.RemoveAt(index);
-                Save();
-                UI.colorText("Auto bylo smazáno.", ConsoleColor.Red);
             }
-            return;
-        default:
-            UI.colorText("Neplatná volba.", ConsoleColor.Red);
-            return;
-    }
+        auto.Mileage = newMileage;
+        break;
+        case "7":
+        if (UI.ReadYesNo($"Opravdu smazat {auto.Brand} {auto.Model}? (a/n): "))
+        {
+            Records.RemoveAt(index);
+            Save();
+            UI.colorText("Auto bylo smazáno.", ConsoleColor.Red);
+        }
+        else
+        {
+            UI.colorText("Mazání zrušeno.", ConsoleColor.Green);
+        }
+        return;
+        }
 
-    Save();
-    UI.colorText("Změna uložena.", ConsoleColor.Green);
-}
+        Save();
+        UI.colorText("Změna uložena.", ConsoleColor.Green);
+    }
 }

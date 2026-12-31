@@ -57,20 +57,9 @@ public class Car
                 } 
             else if (fuelType.ToLower() == "elektro")
             {
-                UI.colorText("Je vozidlo hybridní? ano/ne", ConsoleColor.DarkGreen);
-                string isHybrid = Console.ReadLine();
-                if (isHybrid.ToLower() == "ano")
-                {
-                    fuelType = "Elektro (hybridní)";
-                } 
-                else if (isHybrid.ToLower() == "ne")
-                {
-                    fuelType = "Elektro (plně elektrické)";
-                }
-                else
-                {
-                    UI.colorText("Neplatná volba. Zvolte 'ano' nebo 'ne'.", ConsoleColor.Red);
-                }
+                fuelType = UI.ReadYesNo("Je vozidlo hybridní? (a/n): ")
+                ? "Elektro (hybridní)"
+                : "Elektro (plně elektrické)";
             } else if (fuelType.ToLower() == "nafta")
             {
                 fuelType = "Nafta";

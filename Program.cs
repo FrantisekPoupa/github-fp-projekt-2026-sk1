@@ -184,21 +184,15 @@ public static class UI /*Třída pro správu uživatelského rozhraní*/
     }
 
     public static string restart(string again)
-    /*Metoda pro restartování programu nebo ukončení*/
+{
+    if (ReadYesNo("Zpět do hlavního menu? (a/n): "))
     {
-        Console.WriteLine("Zpět do hlavního menu? (a/n): ");
-        if (Console.ReadLine().ToLower() == "a")
-        {
-            again = "a";
-        }
-        else
-        {
-            again = "n";
-            UI.colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
-        }
-
-        return again;       
+        return "a";
     }
+
+    UI.colorText("Ukončuji program... Stiskněte libovolnou klávesu", ConsoleColor.Red);
+    return "n";
+}
 
     public static DateTime ReadDate(string alert)
     //Metoda pro čtení data z konzole a ošetření vstupu datumu
@@ -218,5 +212,18 @@ public static class UI /*Třída pro správu uživatelského rozhraní*/
         }
     }
 
+    public static bool ReadYesNo(string alert)
+    {
+        while (true)
+        {
+            Console.Write(alert);
+            string input = Console.ReadLine()?.Trim().ToLower();
+
+            if (input == "a") return true;
+            if (input == "n") return false;
+
+            colorText("Zadej pouze 'a' nebo 'n'.", ConsoleColor.DarkRed);
+        }
+    }
 }
 

@@ -1,23 +1,30 @@
 [
   {
-    "CarName": "BMW 318D",
-    "Date": "2026-12-31T12:18:26.1993884+01:00",
-    "Distance": 50,
-    "Consumption": 4,
-    "TotalCost": 79.6
+    "CarName": "BMW 318d",
+    "Date": "2026-09-10T00:00:00",
+    "Distance": 100,
+    "Consumption": 3.8,
+    "TotalCost": 147.82
   },
   {
-    "CarName": "Skoda fabia",
-    "Date": "2026-12-31T12:19:03.4651332+01:00",
-    "Distance": 80,
-    "Consumption": 4,
-    "TotalCost": 114.88
+    "CarName": "Skoda Fabia",
+    "Date": "2026-10-23T00:00:00",
+    "Distance": 40,
+    "Consumption": 3.5,
+    "TotalCost": 51.45
   },
   {
-    "CarName": "BMW 318D",
-    "Date": "2026-12-31T12:19:20.1875493+01:00",
-    "Distance": 1282,
-    "Consumption": 5,
-    "TotalCost": 2621.6899999999996
+    "CarName": "BMW 318d",
+    "Date": "2026-12-30T00:00:00",
+    "Distance": 1241,
+    "Consumption": 3.8,
+    "TotalCost": 1928.7622
+  },
+  {
+    "CarName": "BMW 318d",
+    "Date": "2026-12-31T13:07:59.0198176+01:00",
+    "Distance": 30,
+    "Consumption": 6,
+    "TotalCost": 72
   }
 ]

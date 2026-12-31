@@ -1,20 +1,38 @@
 [
   {
     "Brand": "BMW",
-    "Model": "318D",
+    "Model": "318d",
     "Year": 2014,
     "Power": 105,
     "Horsepower": 142,
     "FuelType": "Nafta",
-    "Mileage": 310000
+    "Mileage": 300000
   },
   {
     "Brand": "Skoda",
-    "Model": "fabia",
+    "Model": "Fabia",
     "Year": 2020,
     "Power": 55,
     "Horsepower": 74,
     "FuelType": "benzin",
     "Mileage": 123123
+  },
+  {
+    "Brand": "Toyota",
+    "Model": "Yaris",
+    "Year": 2020,
+    "Power": 60,
+    "Horsepower": 81,
+    "FuelType": "Elektro (hybridn\u00ED)",
+    "Mileage": 10000
+  },
+  {
+    "Brand": "BMW",
+    "Model": "i3",
+    "Year": 2020,
+    "Power": 135,
+    "Horsepower": 183,
+    "FuelType": "Elektro (pln\u011B elektrick\u00E9)",
+    "Mileage": 2000
   }
 ]
